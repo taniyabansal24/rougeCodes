@@ -5,11 +5,13 @@
 @layer base {
   html {
     font-family: "Inter Tight", sans-serif;
+    overflow-anchor: none;
   }
 
   body {
     background: var(--bg);
     overflow-x: hidden;
+    overflow-anchor: none;
   }
 }
 

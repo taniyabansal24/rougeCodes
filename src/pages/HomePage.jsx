@@ -3,7 +3,7 @@ import HeroSection from "../components/HomePage/HeroSection";
 import VisionSection from "../components/HomePage/VisionSection";
 import Project from "../components/HomePage/Project";
 import Process from "../components/HomePage/Process";
-import Services from "../components/HomePage/Services";
+import ServicesBento from "../components/HomePage/ServicesBento";
 import WhyUs from "../components/HomePage/WhyUs";
 import CallToAction from "../Layout/CallToAction";
 
@@ -18,7 +18,7 @@ const HomePage = () => {
         <Project />
       </div>
       <Process />
-      <Services />
+      <ServicesBento />
       <WhyUs />
       <CallToAction />
     </main>

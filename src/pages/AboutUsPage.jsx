@@ -29,7 +29,7 @@ const AboutUsPage = () => {
       <div className=" section ">
         <FAQ />
       </div>
-      <div className="relative mb-24">
+      <div className="relative mb-24" style={{ overflowAnchor: "none" }}>
         {/* <CallToAction /> */}
         <CTASection />
       </div>
