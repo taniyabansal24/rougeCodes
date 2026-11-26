@@ -1,8 +1,131 @@
-import development from "../../assets/development.jpg";
-import Branding from "../../assets/Branding.jpg";
-import Startups from "../../assets/startups.jpg";
-import AITools from "../../assets/AITools.jpg";
 import React, { useEffect, useRef, useCallback } from "react";
+import { Link } from "react-router-dom";
+import {
+  WebArt,
+  MobileArt,
+  IoTArt,
+  EmbeddedArt,
+  MvpArt,
+  wireframeStyles,
+} from "./ServicesBento";
+
+const services = [
+  {
+    id: "web",
+    index: "01",
+    title: "Web Application Development",
+    subtitle: "Customer-Facing Platforms & SaaS",
+    description:
+      "Fast, secure web platforms — from customer-facing products and SaaS to internal tools, client portals and high-performance dashboards.",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+      </svg>
+    ),
+    features: [
+      "React / Next.js",
+      "Node.js",
+      "Python",
+      "Cloud Architecture",
+      "REST & GraphQL APIs",
+    ],
+    color: "#357f20",
+    Art: WebArt,
+    dark: false,
+  },
+  {
+    id: "mobile",
+    index: "02",
+    title: "Mobile Application Development",
+    subtitle: "Native iOS & Android Experiences",
+    description:
+      "iOS and Android apps that feel native, perform smoothly and connect cleanly to your back-end with companion device connectivity.",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+      </svg>
+    ),
+    features: [
+      "React Native",
+      "iOS & Android",
+      "Offline Sync",
+      "Hardware Connectivity",
+      "App Store Release",
+    ],
+    color: "#357f20",
+    Art: MobileArt,
+    dark: false,
+  },
+  {
+    id: "iot",
+    index: "03",
+    title: "IoT Product Design & Prototyping",
+    subtitle: "Hardware, Cloud & App as One System",
+    description:
+      "Connected devices from concept to working prototype — hardware, connectivity, cloud infrastructure and companion apps designed as one unified system.",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+    ),
+    features: [
+      "Concept & Feasibility",
+      "Hardware Prototypes",
+      "Device-to-Cloud",
+      "Telemetry Dashboards",
+      "Field Testing",
+    ],
+    color: "#357f20",
+    Art: IoTArt,
+    dark: false,
+  },
+  {
+    id: "embedded",
+    index: "04",
+    title: "Embedded Systems Development",
+    subtitle: "Firmware for Real-World Constraints",
+    description:
+      "Reliable firmware and low-level software for microcontroller-based products, built for real-world hardware, power and thermal constraints.",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+      </svg>
+    ),
+    features: [
+      "Microcontroller Firmware",
+      "RTOS & Bare Metal",
+      "Low-Power Architecture",
+      "Custom PCB Bring-up",
+      "Industrial Protocols",
+    ],
+    color: "#357f20",
+    Art: EmbeddedArt,
+    dark: false,
+  },
+  {
+    id: "mvp",
+    index: "05",
+    title: "MVP Development",
+    subtitle: "Fast, Focused Market Validation",
+    description:
+      "Turn your idea into a focused, market-ready first version — built lean to validate fast, attract early adopters, and ready to evolve cleanly.",
+    icon: (
+      <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+    ),
+    features: [
+      "Product Strategy",
+      "Rapid Prototyping",
+      "Agile Sprints",
+      "Market Validation",
+      "Scalable Foundation",
+    ],
+    color: "#6cbd4a",
+    Art: MvpArt,
+    dark: true,
+  },
+];
 
 const Services = () => {
   const stackRef = useRef(null);
@@ -188,152 +311,60 @@ const Services = () => {
     };
   }, [setStackCards, stackCardsCallback]);
 
-  // Service data with icons and descriptions
-  const services = [
-    {
-      title: "Development",
-      subtitle: "Web & Mobile Apps",
-      description:
-        "Full-stack web and mobile application development using modern technologies. From responsive websites to complex web apps and native mobile experiences.",
-      icon: (
-        <svg
-          className="w-12 h-12"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-          />
-        </svg>
-      ),
-      features: [
-        "React/Next.js",
-        "React Native",
-        "Node.js",
-        "Python",
-        "Cloud Architecture",
-      ],
-      color: "#8ba888",
-      image: development,
-    },
-    {
-      title: "Branding",
-      subtitle: "UI/UX Design",
-      description:
-        "Strategic brand identity and user-centered design solutions. We create memorable experiences that connect with your audience and elevate your brand.",
-      icon: (
-        <svg
-          className="w-12 h-12"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"
-          />
-        </svg>
-      ),
-      features: [
-        "Brand Strategy",
-        "Visual Identity",
-        "User Research",
-        "Wireframing",
-        "Prototyping",
-      ],
-      color: "#8ba888",
-      image: Branding,
-    },
-    {
-      title: "Startup MVP",
-      subtitle: "Minimum Viable Product",
-      description:
-        "Rapid development of your startup idea into a market-ready MVP. We help validate your concept and get to market faster with lean methodologies.",
-      icon: (
-        <svg
-          className="w-12 h-12"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M13 10V3L4 14h7v7l9-11h-7z"
-          />
-        </svg>
-      ),
-      features: [
-        "Product Strategy",
-        "Rapid Prototyping",
-        "Agile Development",
-        "Market Validation",
-        "Iterative Design",
-      ],
-      color: "#8ba888",
-      image: Startups,
-    },
-    {
-      title: "AI Tools",
-      subtitle: "Artificial Intelligence Solutions",
-      description:
-        "Custom AI tools and integrations to automate processes, gain insights, and create intelligent features that give your business a competitive edge.",
-      icon: (
-        <svg
-          className="w-12 h-12"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={1.5}
-            d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-          />
-        </svg>
-      ),
-      features: [
-        "Machine Learning",
-        "NLP",
-        "Computer Vision",
-        "Predictive Analytics",
-        "AI Integration",
-      ],
-      color: "#8ba888",
-      image: AITools,
-    },
-  ];
-
   return (
     <section
-      className="section relative"
-      style={{
-        backgroundColor: "#f9f9f9",
-        paddingBlock: "var(--section-y)",
-      }}
-      aria-labelledby="services-title"
+      id="services-stack"
+      className="section relative py-20 md:py-28 bg-[#fbfcfb]"
+      aria-labelledby="services-stack-title"
     >
+      {/* Wireframe Dynamic Scoped Keyframes */}
+      <style dangerouslySetInnerHTML={{ __html: wireframeStyles }} />
+
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+        .stack-cards {
+          --stack-cards-gap: 24px;
+        }
+
+        .stack-cards__item {
+          position: -webkit-sticky;
+          position: sticky;
+          top: 6.5rem;
+          height: auto;
+          min-height: 480px;
+          transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+        }
+
+        @media (min-width: 768px) {
+          .stack-cards__item {
+            min-height: 440px;
+          }
+        }
+      `,
+        }}
+      />
+
       {/* Header Section */}
-      <div className="container mx-auto px-4 mb-14 md:mb-18 max-w-3xl">
-        <div className="text-center">
-          <span className="badge text-accent mb-3 inline-block">
-            What We Do
+      <div className="container mx-auto px-4 mb-14 md:mb-18 max-w-3xl text-center">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-3">
+          <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-[#5b636b] font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#357f20] ring-4 ring-[#357f20]/15" />
+            What we do
+          </div>
+          <span className="inline-flex items-center rounded-full bg-[#357f20]/10 px-2.5 py-0.5 text-[0.7rem] font-mono font-medium text-[#357f20] border border-[#357f20]/20">
+            Variant 2 · Stacking Cards
           </span>
-          <h2 id="services-title" className="section-heading text-high mb-6">
-            Services we provide
-          </h2>
-          <p className="subheading text-mid">
-            Scroll down to explore our expertise
-          </p>
         </div>
+        <h2
+          id="services-stack-title"
+          className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#15191c]"
+        >
+          Services we provide
+        </h2>
+        <p className="mt-4 text-base sm:text-lg text-[#5b636b] leading-relaxed max-w-2xl mx-auto">
+          Scroll down to explore our five core engineering disciplines stacked in interactive cards.
+        </p>
       </div>
 
       {/* Stacking Cards Container */}
@@ -343,153 +374,150 @@ const Services = () => {
           className="stack-cards relative"
           style={{ "--stack-cards-gap": "24px" }}
         >
-          {services.map((service, index) => (
-            <li
-              key={index}
-              className="stack-cards__item sticky rounded-2xl overflow-hidden transition-all duration-200 ease-out will-change-transform opacity-100"
-              style={{
-                transformOrigin: "center top",
-                marginTop: index > 0 ? "-24px" : "0",
-                backgroundColor: "#ffffff",
-                boxShadow:
-                  "0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.02)",
-              }}
-            >
-              <div className="grid md:grid-cols-2 h-full">
-                {/* Left side - Content */}
-                <div className="p-8 md:p-10 flex items-center">
-                  <div className="space-y-6">
-                    {/* Icon */}
-                    <div style={{ color: service.color }}>{service.icon}</div>
+          {services.map((service, index) => {
+            const WireframeArt = service.Art;
+            const dark = service.dark;
 
-                    {/* Title */}
-                    <div>
-                      <h2 className="card-title" style={{ color: "#1a1a1a" }}>
-                        {service.title}
-                      </h2>
-                      <p className="badge" style={{ color: service.color }}>
-                        {service.subtitle}
-                      </p>
-                    </div>
-
-                    {/* Description */}
-                    <p
-                      className="text-body leading-relaxed"
-                      style={{ color: "#666666" }}
-                    >
-                      {service.description}
-                    </p>
-
-                    {/* Features */}
-                    <div className="flex flex-wrap gap-2 ">
-                      {service.features.map((feature, idx) => (
+            return (
+              <li
+                key={service.id}
+                className={`stack-cards__item sticky rounded-2xl overflow-hidden transition-all duration-200 ease-out will-change-transform opacity-100 ${
+                  dark
+                    ? "border border-white/10 bg-[#0d1012] text-white shadow-2xl"
+                    : "border border-black/10 bg-white text-[#15191c] shadow-lg"
+                }`}
+                style={{
+                  transformOrigin: "center top",
+                  marginTop: index > 0 ? "-24px" : "0",
+                }}
+              >
+                <div className="grid md:grid-cols-12 h-full">
+                  {/* Left side - Content (7 cols on md) */}
+                  <div className="p-8 md:p-10 lg:p-12 md:col-span-7 flex flex-col justify-between">
+                    <div className="space-y-6">
+                      {/* Top meta: Index & Icon */}
+                      <div className="flex items-center justify-between">
                         <span
-                          key={idx}
-                          className="text-body px-4 py-2 rounded-full"
-                          style={{
-                            backgroundColor: "rgba(139, 168, 136, 0.1)",
-                            color: "#666666",
-                          }}
+                          className={`font-mono text-xs uppercase tracking-wider font-medium ${
+                            dark ? "text-[#b9bfc4]" : "text-[#8a9299]"
+                          }`}
                         >
-                          {feature}
+                          {service.index} / 05
                         </span>
-                      ))}
+                        <div
+                          className={`p-2.5 rounded-xl border ${
+                            dark
+                              ? "bg-white/5 border-white/10 text-[#6cbd4a]"
+                              : "bg-[#357f20]/5 border-[#357f20]/15 text-[#357f20]"
+                          }`}
+                        >
+                          {service.icon}
+                        </div>
+                      </div>
+
+                      {/* Title & Subtitle */}
+                      <div>
+                        <h3
+                          className={`text-2xl sm:text-3xl font-semibold tracking-[-0.02em] ${
+                            dark ? "text-white" : "text-[#15191c]"
+                          }`}
+                        >
+                          {service.title}
+                        </h3>
+                        <p
+                          className={`mt-1 text-sm font-medium ${
+                            dark ? "text-[#6cbd4a]" : "text-[#357f20]"
+                          }`}
+                        >
+                          {service.subtitle}
+                        </p>
+                      </div>
+
+                      {/* Description */}
+                      <p
+                        className={`text-[0.975rem] leading-relaxed ${
+                          dark ? "text-[#b9bfc4]" : "text-[#5b636b]"
+                        }`}
+                      >
+                        {service.description}
+                      </p>
+
+                      {/* Features / Tech Stack */}
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {service.features.map((feature, idx) => (
+                          <span
+                            key={idx}
+                            className={`text-xs px-3 py-1.5 rounded-full font-medium ${
+                              dark
+                                ? "bg-white/10 text-white/90 border border-white/10"
+                                : "bg-[#357f20]/8 text-[#2c6e1a] border border-[#357f20]/15"
+                            }`}
+                          >
+                            {feature}
+                          </span>
+                        ))}
+                      </div>
                     </div>
 
-                    {/* CTA */}
-                    <div>
-                      <button
-                        className="group relative px-8 py-4 rounded-lg btn-text transition-all duration-500 overflow-hidden hover:shadow-2xl hover:-translate-y-1 bg-accent text-white"
-                        style={{
-                          boxShadow:
-                            "0 10px 25px -5px rgba(139, 168, 136, 0.4)",
-                        }}
+                    {/* CTA Button */}
+                    <div className="pt-6 mt-auto">
+                      <Link
+                        to={`/services#${service.id}`}
+                        className={`group inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-medium text-sm transition-all duration-300 ${
+                          dark
+                            ? "bg-[#6cbd4a] text-[#0d1012] hover:bg-white hover:shadow-lg"
+                            : "bg-[#15191c] text-white hover:bg-[#357f20] hover:shadow-lg"
+                        }`}
                       >
-                        <span className="absolute inset-0 w-full h-full transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                        <span className="relative flex items-center justify-center gap-2">
-                          Learn More
-                          <svg
-                            className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M17 8l4 4m0 0l-4 4m4-4H3"
-                            />
-                          </svg>
-                        </span>
-                      </button>
+                        <span>Explore service</span>
+                        <svg
+                          className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"
+                          />
+                        </svg>
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Right side - Wireframe Showcase (5 cols on md) */}
+                  <div
+                    className={`relative md:col-span-5 flex items-center justify-center p-8 sm:p-10 border-t md:border-t-0 md:border-l overflow-hidden min-h-[260px] md:min-h-full ${
+                      dark
+                        ? "bg-[#080a0b] border-white/10 text-white/45"
+                        : "bg-[#f8faf9] border-black/5 text-[#8a9299]"
+                    }`}
+                  >
+                    {/* Subtle blueprint dot grid */}
+                    <div
+                      className="absolute inset-0 opacity-[0.04] pointer-events-none"
+                      style={{
+                        backgroundImage: `radial-gradient(${
+                          dark ? "#ffffff" : "#15191c"
+                        } 1px, transparent 1px)`,
+                        backgroundSize: "16px 16px",
+                      }}
+                      aria-hidden="true"
+                    />
+
+                    {/* Centered Wireframe Illustration */}
+                    <div className="relative z-10 w-full max-w-[15rem] sm:max-w-[18rem] md:max-w-[21rem]">
+                      {WireframeArt && <WireframeArt />}
                     </div>
                   </div>
                 </div>
-
-                {/* Right side - Image */}
-                <div className="relative h-64 md:h-auto overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                  {/* Overlay gradient for better text contrast if needed */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
-                </div>
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       </div>
-
-      <style jsx>{`
-        .stack-cards {
-          --stack-cards-gap: 24px;
-        }
-
-        .stack-cards__item {
-          position: -webkit-sticky;
-          position: sticky;
-          top: 7rem;
-          height: auto;
-          min-height: 500px;
-          transition:
-            transform 0.3s var(--ease),
-            opacity 0.3s var(--ease);
-        }
-
-        .stack-cards__item > * {
-          width: 100%;
-          height: 100%;
-        }
-
-        @media (min-width: 768px) {
-          .stack-cards__item {
-            min-height: 550px;
-          }
-        }
-
-        .text-component {
-          --line-height-multiplier: 1;
-          --text-vspace-multiplier: 1;
-        }
-
-        .text-component p {
-          line-height: 1.7;
-        }
-
-        .btn {
-          cursor: pointer;
-          text-decoration: none;
-          line-height: 1;
-          transition: all 0.3s var(--ease);
-        }
-
-        .btn:active {
-          transform: translateY(2px);
-        }
-      `}</style>
     </section>
   );
 };

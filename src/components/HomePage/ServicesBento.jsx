@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const G_LIGHT = "#357f20";
 const G_DARK = "#6cbd4a";
 
-const wireframeStyles = `
+export const wireframeStyles = `
 /* Wireframe Line Drawing and Sketching Keyframes */
 .wf-svg-root {
   overflow: visible;
@@ -1448,9 +1448,14 @@ export default function ServicesBento() {
       <Container size="xl">
         {/* Section Header */}
         <div ref={headerRef} className="max-w-3xl">
-          <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-[#5b636b] font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#357f20] ring-4 ring-[#357f20]/15" />
-            What we do
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-[#5b636b] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#357f20] ring-4 ring-[#357f20]/15" />
+              What we do
+            </div>
+            <span className="inline-flex items-center rounded-full bg-[#357f20]/10 px-2.5 py-0.5 text-[0.7rem] font-mono font-medium text-[#357f20] border border-[#357f20]/20">
+              Variant 1 · Bento Grid
+            </span>
           </div>
           <h2
             id="services-title"
