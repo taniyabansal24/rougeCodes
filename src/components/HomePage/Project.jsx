@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import Container from "../ui/Container";
 import trustyMoney from "../../assets/trustyMoney.png";
 import cafeFlow from "../../assets/cafeFlow.png";
 
@@ -213,13 +214,13 @@ const Project = () => {
     <section className="section w-full bg-white" aria-labelledby="projects-title">
       {/* Header Section - Following system pattern */}
       <div className="border-b border-gray-200 pb-14 md:pb-18">
-        <div className="container mx-auto px-4 max-w-3xl text-center">
+        <Container size="sm" className="text-center">
           <span className="badge mb-3 inline-block">Our Work</span>
           <h2 id="projects-title" className="section-heading text-high mb-6">Selected Projects</h2>
           <p className="subheading text-mid">
             Explore some of the products and brands we’ve helped build.
           </p>
-        </div>
+        </Container>
       </div>
 
       {/* Projects List */}
@@ -240,7 +241,7 @@ const Project = () => {
                     : "bg-white text-black hover:bg-gray-50"
                 }`}
               >
-                <div className="container mx-auto px-4 py-8 md:py-10">
+                <Container className="py-8 md:py-10">
                   <div className="flex items-center justify-between">
                     {/* Title and Category Section */}
                     <div className="flex-1">
@@ -287,7 +288,7 @@ const Project = () => {
                       </a>
                     </div>
                   </div>
-                </div>
+                </Container>
 
                 {/* Floating Image */}
                 <div

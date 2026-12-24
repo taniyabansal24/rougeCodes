@@ -127,8 +127,17 @@ const ProcessSection = () => {
     {
       id: "01",
       title: "Discovery",
-      description:
-        "We begin by understanding your vision, business goals, and target audience to define the project direction. This phase includes research, requirement gathering, and identifying key challenges to ensure we build the right solution from the start.",
+      description: (
+        <>
+          We begin by understanding your vision, business goals, and target
+          audience to define the project direction. This includes research,
+          requirement gathering, and identifying key challenges to ensure we{" "}
+          <span className="italic font-semibold text-[#44624a]">
+            build the right solution
+          </span>{" "}
+          from the start.
+        </>
+      ),
       image:
         "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c652faddc427986bc208_Services%20Image1.jpg",
       link: "/services/web-design",
@@ -136,8 +145,17 @@ const ProcessSection = () => {
     {
       id: "02",
       title: "Strategy",
-      description:
-        "Based on insights from discovery, we create a clear roadmap and define the overall structure of the project. This includes planning features, user flows, and technical approach to ensure smooth execution and alignment with your objectives.",
+      description: (
+        <>
+          Based on insights from discovery, we create a clear roadmap and
+          define the overall structure of the project. This includes planning
+          features, user flows, and technical approach to ensure{" "}
+          <span className="italic font-semibold text-[#44624a]">
+            smooth execution and alignment
+          </span>{" "}
+          with your objectives.
+        </>
+      ),
       image:
         "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c652c1e25073a0538410_Services%20Image2.jpg",
       link: "/services/web-development",
@@ -145,8 +163,16 @@ const ProcessSection = () => {
     {
       id: "03",
       title: "Design",
-      description:
-        "We craft visually appealing and user-friendly interfaces that enhance the overall experience. This step focuses on layout, typography, color systems, and interaction design to create a product that is both functional and engaging.",
+      description: (
+        <>
+          We craft visually appealing and user-friendly interfaces that enhance
+          the overall experience. This step focuses on layout, typography, color
+          systems, and interaction design to create a product that is{" "}
+          <span className="italic font-semibold text-[#44624a]">
+            functional and engaging.
+          </span>
+        </>
+      ),
       image:
         "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c6521cb67e81661aaad8_Services%20Image3.jpg",
       link: "/services/branding",
@@ -154,8 +180,16 @@ const ProcessSection = () => {
     {
       id: "04",
       title: "Development",
-      description:
-        "We transform designs into a fully functional product using modern technologies and best coding practices. This includes building responsive interfaces, integrating APIs, and ensuring performance, scalability, and maintainability.",
+      description: (
+        <>
+          We transform designs into a fully functional product using modern
+          technologies and best coding practices. This includes building
+          responsive interfaces, integrating APIs, and ensuring{" "}
+          <span className="italic font-semibold text-[#44624a]">
+            performance, scalability, and maintainability.
+          </span>
+        </>
+      ),
       image:
         "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c652566a0be2eda8c9c1_Services%20Image4.jpg",
       link: "/services/product-design",
@@ -163,8 +197,16 @@ const ProcessSection = () => {
     {
       id: "05",
       title: "Launch",
-      description:
-        "We thoroughly test, optimize, and deploy the product to ensure a smooth and successful launch. This phase includes performance checks, bug fixing, and final improvements so your product is ready for real users and long-term growth.",
+      description: (
+        <>
+          We thoroughly test, optimize, and deploy the product to ensure a
+          smooth and successful launch. This phase includes performance checks,
+          bug fixing, and final improvements so your product is{" "}
+          <span className="italic font-semibold text-[#44624a]">
+            ready for real users and long-term growth.
+          </span>
+        </>
+      ),
       image:
         "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c6521cb67e81661aaad8_Services%20Image3.jpg",
       link: "/services/branding",
@@ -222,16 +264,21 @@ const ProcessSection = () => {
               <a className="block">
                 {/* TOP ROW */}
                 <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-6">
-                    <span className="text-gray-500 text-lg font-mono">
+                  <div className="flex items-center gap-4 sm:gap-5">
+                    <span className="text-sm sm:text-base font-medium tabular-nums text-[#7b838a]">
                       {service.id}
                     </span>
 
+                    <span
+                      className="h-5 w-px bg-black/20 shrink-0"
+                      aria-hidden="true"
+                    />
+
                     <h3
-                      className={`card-title transition-colors duration-300 ${
+                      className={`text-2xl sm:text-3xl font-semibold uppercase tracking-[-0.02em] leading-tight transition-colors duration-300 ${
                         activeIndex === index
-                          ? "text-[#8ba888]"
-                          : "text-[#c0c0c0] group-hover:text-[#8ba888]/70"
+                          ? "text-[#44624a]"
+                          : "text-[#8a9299] group-hover:text-[#44624a]/75"
                       }`}
                     >
                       {service.title}
@@ -264,7 +311,7 @@ const ProcessSection = () => {
                   ref={(el) => (descRefs.current[index] = el)}
                   className="overflow-hidden md:h-0"
                 >
-                  <p className="text-body mt-4 max-w-2xl">
+                  <p className="mt-4 max-w-[44rem] text-[0.975rem] sm:text-[1.0625rem] leading-[1.65] tracking-[-0.005em] text-[#2c3135]">
                     {service.description}
                   </p>
                 </div>

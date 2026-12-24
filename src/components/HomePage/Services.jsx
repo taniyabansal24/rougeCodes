@@ -205,12 +205,12 @@ const Services = () => {
 
     if (
       data.cardTop -
-        top +
-        data.windowHeight -
-        data.elementHeight -
-        data.cardHeight +
-        data.marginY +
-        data.marginY * cardsRef.current.length >
+      top +
+      data.windowHeight -
+      data.elementHeight -
+      data.cardHeight +
+      data.marginY +
+      data.marginY * cardsRef.current.length >
       0
     ) {
       data.scrolling = false;
@@ -352,9 +352,6 @@ const Services = () => {
             <span className="w-1.5 h-1.5 rounded-full bg-[#357f20] ring-4 ring-[#357f20]/15" />
             What we do
           </div>
-          <span className="inline-flex items-center rounded-full bg-[#357f20]/10 px-2.5 py-0.5 text-[0.7rem] font-mono font-medium text-[#357f20] border border-[#357f20]/20">
-            Variant 2 · Stacking Cards
-          </span>
         </div>
         <h2
           id="services-stack-title"
@@ -381,11 +378,10 @@ const Services = () => {
             return (
               <li
                 key={service.id}
-                className={`stack-cards__item sticky rounded-2xl overflow-hidden transition-all duration-200 ease-out will-change-transform opacity-100 ${
-                  dark
-                    ? "border border-white/10 bg-[#0d1012] text-white shadow-2xl"
-                    : "border border-black/10 bg-white text-[#15191c] shadow-lg"
-                }`}
+                className={`stack-cards__item sticky rounded-2xl overflow-hidden transition-all duration-200 ease-out will-change-transform opacity-100 ${dark
+                  ? "border border-white/10 bg-[#0d1012] text-white shadow-2xl"
+                  : "border border-black/10 bg-white text-[#15191c] shadow-lg"
+                  }`}
                 style={{
                   transformOrigin: "center top",
                   marginTop: index > 0 ? "-24px" : "0",
@@ -398,36 +394,32 @@ const Services = () => {
                       {/* Top meta: Index & Icon */}
                       <div className="flex items-center justify-between">
                         <span
-                          className={`font-mono text-xs uppercase tracking-wider font-medium ${
-                            dark ? "text-[#b9bfc4]" : "text-[#8a9299]"
-                          }`}
+                          className={`font-mono text-xs uppercase tracking-wider font-medium ${dark ? "text-[#b9bfc4]" : "text-[#8a9299]"
+                            }`}
                         >
                           {service.index} / 05
                         </span>
-                        <div
-                          className={`p-2.5 rounded-xl border ${
-                            dark
-                              ? "bg-white/5 border-white/10 text-[#6cbd4a]"
-                              : "bg-[#357f20]/5 border-[#357f20]/15 text-[#357f20]"
-                          }`}
+                        {/* <div
+                          className={`p-2.5 rounded-xl border ${dark
+                            ? "bg-white/5 border-white/10 text-[#6cbd4a]"
+                            : "bg-[#357f20]/5 border-[#357f20]/15 text-[#357f20]"
+                            }`}
                         >
                           {service.icon}
-                        </div>
+                        </div> */}
                       </div>
 
                       {/* Title & Subtitle */}
                       <div>
                         <h3
-                          className={`text-2xl sm:text-3xl font-semibold tracking-[-0.02em] ${
-                            dark ? "text-white" : "text-[#15191c]"
-                          }`}
+                          className={`text-2xl sm:text-3xl font-semibold tracking-[-0.02em] ${dark ? "text-white" : "text-[#15191c]"
+                            }`}
                         >
                           {service.title}
                         </h3>
                         <p
-                          className={`mt-1 text-sm font-medium ${
-                            dark ? "text-[#6cbd4a]" : "text-[#357f20]"
-                          }`}
+                          className={`mt-1 text-sm font-medium ${dark ? "text-[#6cbd4a]" : "text-[#357f20]"
+                            }`}
                         >
                           {service.subtitle}
                         </p>
@@ -435,9 +427,8 @@ const Services = () => {
 
                       {/* Description */}
                       <p
-                        className={`text-[0.975rem] leading-relaxed ${
-                          dark ? "text-[#b9bfc4]" : "text-[#5b636b]"
-                        }`}
+                        className={`text-[0.975rem] leading-relaxed ${dark ? "text-[#b9bfc4]" : "text-[#5b636b]"
+                          }`}
                       >
                         {service.description}
                       </p>
@@ -447,11 +438,10 @@ const Services = () => {
                         {service.features.map((feature, idx) => (
                           <span
                             key={idx}
-                            className={`text-xs px-3 py-1.5 rounded-full font-medium ${
-                              dark
-                                ? "bg-white/10 text-white/90 border border-white/10"
-                                : "bg-[#357f20]/8 text-[#2c6e1a] border border-[#357f20]/15"
-                            }`}
+                            className={`text-xs px-3 py-1.5 rounded-full font-medium ${dark
+                              ? "bg-white/10 text-white/90 border border-white/10"
+                              : "bg-[#357f20]/8 text-[#2c6e1a] border border-[#357f20]/15"
+                              }`}
                           >
                             {feature}
                           </span>
@@ -463,11 +453,10 @@ const Services = () => {
                     <div className="pt-6 mt-auto">
                       <Link
                         to={`/services#${service.id}`}
-                        className={`group inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-medium text-sm transition-all duration-300 ${
-                          dark
-                            ? "bg-[#6cbd4a] text-[#0d1012] hover:bg-white hover:shadow-lg"
-                            : "bg-[#15191c] text-white hover:bg-[#357f20] hover:shadow-lg"
-                        }`}
+                        className={`group inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-medium text-sm transition-all duration-300 ${dark
+                          ? "bg-[#6cbd4a] text-[#0d1012] hover:bg-white hover:shadow-lg"
+                          : "bg-[#15191c] text-white hover:bg-[#357f20] hover:shadow-lg"
+                          }`}
                       >
                         <span>Explore service</span>
                         <svg
@@ -489,19 +478,17 @@ const Services = () => {
 
                   {/* Right side - Wireframe Showcase (5 cols on md) */}
                   <div
-                    className={`relative md:col-span-5 flex items-center justify-center p-8 sm:p-10 border-t md:border-t-0 md:border-l overflow-hidden min-h-[260px] md:min-h-full ${
-                      dark
-                        ? "bg-[#080a0b] border-white/10 text-white/45"
-                        : "bg-[#f8faf9] border-black/5 text-[#8a9299]"
-                    }`}
+                    className={`relative md:col-span-5 flex items-center justify-center p-8 sm:p-10 border-t md:border-t-0 md:border-l overflow-hidden min-h-[260px] md:min-h-full ${dark
+                      ? "bg-[#080a0b] border-white/10 text-white/45"
+                      : "bg-[#f8faf9] border-black/5 text-[#8a9299]"
+                      }`}
                   >
                     {/* Subtle blueprint dot grid */}
                     <div
                       className="absolute inset-0 opacity-[0.04] pointer-events-none"
                       style={{
-                        backgroundImage: `radial-gradient(${
-                          dark ? "#ffffff" : "#15191c"
-                        } 1px, transparent 1px)`,
+                        backgroundImage: `radial-gradient(${dark ? "#ffffff" : "#15191c"
+                          } 1px, transparent 1px)`,
                         backgroundSize: "16px 16px",
                       }}
                       aria-hidden="true"
