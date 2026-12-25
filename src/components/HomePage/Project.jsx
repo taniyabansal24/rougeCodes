@@ -2,64 +2,20 @@ import React, { useState, useEffect, useRef } from "react";
 import Container from "../ui/Container";
 import trustyMoney from "../../assets/trustyMoney.png";
 import cafeFlow from "../../assets/cafeFlow.png";
+import {
+  GraduationCap,
+  BookOpen,
+  Wallet,
+  Coffee,
+  Lock,
+} from "lucide-react";
 
-
-const GridIcon = ({ isActive }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="100%"
-    height="100%"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke={isActive ? "white" : "currentColor"}
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M6 6a3 3 0 0 1 3-3h3v6H9a3 3 0 0 1-3-3Zm6-3h3a3 3 0 0 1 0 6h-3V3Z" />
-    <path d="M12 12a3 3 0 1 1 6 0a3 3 0 0 1-6 0v0Zm-6 6a3 3 0 0 1 3-3h3v3a3 3 0 0 1-6 0Zm0-6a3 3 0 0 1 3-3h3v6H9a3 3 0 0 1-3-3Z" />
-  </svg>
-);
-
-const SimpleIcon = ({ isActive }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="100%"
-    height="100%"
-    viewBox="0 0 24 24"
-    fill={isActive ? "white" : "currentColor"}
-  >
-    <path d="M17.802 8.56s-1.946 6.103-2.105 6.607a4778.8 4778.8 0 0 0-1.484-11.473c-3.316 0-5.089 2.36-6.026 4.851l-2.565 6.637c-.015-.476-.36-6.565-.36-6.565c-.204-3.052-3-4.91-5.262-4.91l2.739 16.6c3.474-.015 5.347-2.361 6.328-4.852c0 0 2.09-5.398 2.176-5.643c.015.23 1.5 10.494 1.5 10.494c3.488 0 5.362-2.202 6.37-4.606L24 3.708c-3.445 0-5.261 2.346-6.198 4.851Z" />
-  </svg>
-);
-
-const LockIcon = ({ isActive }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="100%"
-    height="100%"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke={isActive ? "white" : "currentColor"}
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M16 12h1.4a.6.6 0 0 1 .6.6v6.8a.6.6 0 0 1-.6.6H6.6a.6.6 0 0 1-.6-.6v-6.8a.6.6 0 0 1 .6-.6H8m8 0V8c0-1.333-.8-4-4-4S8 6.667 8 8v4m8 0H8" />
-  </svg>
-);
-
-const CloseIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="100%"
-    height="100%"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-  >
-    <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z" />
-  </svg>
-);
+const iconMap = {
+  "graduation-cap": GraduationCap,
+  "book-open": BookOpen,
+  wallet: Wallet,
+  coffee: Coffee,
+};
 
 const Project = () => {
   const [activeProject, setActiveProject] = useState(0);
@@ -68,76 +24,32 @@ const Project = () => {
   const projects = [
     {
       id: 1,
-      title: "Trusty Money",
-      category: "Branding, Website",
-      icon: "grid",
+      title: "RougeClasses",
+      category: "SaaS Product, EdTech",
+      icon: "graduation-cap",
       image: trustyMoney,
-
     },
     {
       id: 2,
-      title: "Cafe-Flow",
-      category: "Branding, Website, Art Direction",
-      icon: "grid",
+      title: "Radhey Coaching",
+      category: "Frontend Development, SaaS Integration",
+      icon: "book-open",
       image: cafeFlow,
     },
-    // {
-    //   id: 3,
-    //   title: "Instead",
-    //   category: "Creative direction, UI/UX",
-    //   icon: "grid",
-    //   image: trusty, 
-    // },
-    // {
-    //   id: 4,
-    //   title: "Js for Webflow",
-    //   category: "Product design",
-    //   icon: "both",
-    //   image:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe28f063d905a5a4e9e7_JS%20for%20Webflow.png",
-    //   imageSrcset:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe28f063d905a5a4e9e7_JS%20for%20Webflow-p-500.png 500w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe28f063d905a5a4e9e7_JS%20for%20Webflow-p-800.png 800w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe28f063d905a5a4e9e7_JS%20for%20Webflow.png 848w",
-    // },
-    // {
-    //   id: 5,
-    //   title: "ClubRare",
-    //   category: "UX design, Landing page development",
-    //   icon: "both",
-    //   image:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe3071cdd4a039a96a0f_ClubRare.png",
-    //   imageSrcset:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe3071cdd4a039a96a0f_ClubRare-p-500.png 500w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe3071cdd4a039a96a0f_ClubRare-p-800.png 800w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe3071cdd4a039a96a0f_ClubRare.png 848w",
-    // },
-    // {
-    //   id: 6,
-    //   title: "Kumulus Data",
-    //   category: "Website, Branding",
-    //   icon: "both",
-    //   image:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe36aebda2b70f596ddd_Kumulus.png",
-    //   imageSrcset:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe36aebda2b70f596ddd_Kumulus-p-500.png 500w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe36aebda2b70f596ddd_Kumulus-p-800.png 800w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe36aebda2b70f596ddd_Kumulus.png 848w",
-    // },
-    // {
-    //   id: 7,
-    //   title: "Hotel La Luz",
-    //   category: "Branding, Website",
-    //   icon: "simple",
-    //   image:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe3b6d947115e5162caf_La%20Luz.png",
-    //   imageSrcset:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe3b6d947115e5162caf_La%20Luz-p-500.png 500w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe3b6d947115e5162caf_La%20Luz-p-800.png 800w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe3b6d947115e5162caf_La%20Luz.png 848w",
-    // },
-    // {
-    //   id: 8,
-    //   title: "Holistik Real Estate",
-    //   category: "Website, Branding",
-    //   icon: "both",
-    //   image:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe49c7833bbc70cf75f0_Holistik%20Real%20Estate.png",
-    //   imageSrcset:
-    //     "https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe49c7833bbc70cf75f0_Holistik%20Real%20Estate-p-500.png 500w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe49c7833bbc70cf75f0_Holistik%20Real%20Estate-p-800.png 800w, https://cdn.prod.website-files.com/638c25cc9bf138cb48dca856/6410fe49c7833bbc70cf75f0_Holistik%20Real%20Estate.png 848w",
-    // },
+    {
+      id: 3,
+      title: "Trusty Money",
+      category: "Frontend Development, FinTech",
+      icon: "wallet",
+      image: trustyMoney,
+    },
+    {
+      id: 4,
+      title: "Cafe-Flow",
+      category: "In-house Project, Hospitality",
+      icon: "coffee",
+      image: cafeFlow,
+    },
   ];
 
   // Replace IntersectionObserver with center-based scroll detection
@@ -189,25 +101,13 @@ const Project = () => {
   }, []);
 
   const renderIcon = (type, isActive) => {
-    switch (type) {
-      case "grid":
-        return <GridIcon isActive={isActive} />;
-      case "simple":
-        return <SimpleIcon isActive={isActive} />;
-      case "both":
-        return (
-          <>
-            <div className="absolute inset-0">
-              <GridIcon isActive={isActive} />
-            </div>
-            <div className="absolute inset-0">
-              <SimpleIcon isActive={isActive} />
-            </div>
-          </>
-        );
-      default:
-        return <GridIcon isActive={isActive} />;
-    }
+    const Icon = iconMap[type] || GraduationCap;
+    return (
+      <Icon
+        className={`w-full h-full ${isActive ? "text-white" : "text-current"}`}
+        strokeWidth={1.6}
+      />
+    );
   };
 
   return (
@@ -235,11 +135,10 @@ const Project = () => {
                 role="listitem"
                 data-index={index}
                 ref={(el) => (rowsRef.current[index] = el)}
-                className={`relative w-full transition-all duration-700 ease-out cursor-pointer ${
-                  isActive
-                    ? "bg-[#8ba888] text-white"
-                    : "bg-white text-black hover:bg-gray-50"
-                }`}
+                className={`relative w-full transition-all duration-700 ease-out cursor-pointer ${isActive
+                  ? "bg-[#8ba888] text-white"
+                  : "bg-white text-black hover:bg-gray-50"
+                  }`}
               >
                 <Container className="py-8 md:py-10">
                   <div className="flex items-center justify-between">
@@ -254,17 +153,15 @@ const Project = () => {
                           —
                         </span>
                         <span
-                          className={`subheading hidden md:inline transition-colors duration-300 ${
-                            isActive ? "text-low" : "text-mid"
-                          }`}
+                          className={`subheading hidden md:inline transition-colors duration-300 ${isActive ? "text-low" : "text-mid"
+                            }`}
                         >
                           {project.category}
                         </span>
                         {/* Mobile category */}
                         <span
-                          className={`subheading md:hidden w-full transition-colors duration-300 ${
-                            isActive ? "text-low" : "text-mid"
-                          } mt-1`}
+                          className={`subheading md:hidden w-full transition-colors duration-300 ${isActive ? "text-low" : "text-mid"
+                            } mt-1`}
                         >
                           {project.category}
                         </span>
@@ -275,14 +172,16 @@ const Project = () => {
                     <div className="shrink-0 ml-6">
                       <a
                         href={`mailto:matthisgarnier.contact@gmail.com?subject=I%20loved%20${encodeURIComponent(project.title)}%20project%2C%20Matthis%20!`}
-                        className={`inline-flex items-center gap-2 px-4 py-2 subheading border rounded-full transition-all duration-500 hover:scale-105 ${
-                          isActive
-                            ? "border-white text-white hover:bg-white hover:text-black"
-                            : "border-current text-current hover:bg-gray-100"
-                        }`}
+                        className={`inline-flex items-center gap-2 px-4 py-2 subheading border rounded-full transition-all duration-500 hover:scale-105 ${isActive
+                          ? "border-white text-white hover:bg-white hover:text-black"
+                          : "border-current text-current hover:bg-gray-100"
+                          }`}
                       >
                         <div className="w-4 h-4">
-                          <LockIcon isActive={isActive} />
+                          <Lock
+                            className={`w-full h-full ${isActive ? "text-white" : "text-current"}`}
+                            strokeWidth={1.6}
+                          />
                         </div>
                         <span className="subheading">Contact</span>
                       </a>
@@ -297,11 +196,10 @@ const Project = () => {
   w-50  h-68 
   overflow-hidden z-20 pointer-events-none 
   transition-all duration-700 ease-out will-change-transform 
-  ${
-    isActive
-      ? "opacity-100 scale-100 translate-x-0"
-      : "opacity-0 scale-90 translate-x-12"
-  }`}
+  ${isActive
+                      ? "opacity-100 scale-100 translate-x-0"
+                      : "opacity-0 scale-90 translate-x-12"
+                    }`}
                 >
                   <div className="relative w-full h-full overflow-hidden rounded-xl ">
                     <picture>

@@ -63,11 +63,23 @@ export function Logo({ tone = "dark", className = "", onClick }) {
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [hiddenBySection, setHiddenBySection] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const toggleRef = useRef(null);
   const drawerRef = useRef(null);
+
+  // Allow full-screen scroll sections (e.g. ServicesCard) to hide the fixed header cleanly
+  useEffect(() => {
+    const onVisibility = (e) => {
+      setHiddenBySection(Boolean(e.detail?.hidden));
+    };
+    window.addEventListener("rougecodes:header-visibility", onVisibility);
+    return () => {
+      window.removeEventListener("rougecodes:header-visibility", onVisibility);
+    };
+  }, []);
 
   // Glass state after small scroll threshold (rAF-throttled, passive)
   useEffect(() => {
@@ -84,11 +96,12 @@ export default function Header() {
     };
   }, []);
 
-  // Close the drawer whenever the route changes
+  // Close the drawer and restore header whenever the route changes
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setOpen(false);
+    setHiddenBySection(false);
   }
 
   // Handle hash scrolling on page load/change (e.g., #careers)
@@ -180,14 +193,23 @@ export default function Header() {
         Skip to content
       </a>
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      <header
+        aria-hidden={hiddenBySection && !open ? true : undefined}
+        className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          hiddenBySection && !open
+            ? "-translate-y-full opacity-0"
+            : "translate-y-0 opacity-100"
+        }`}
+      >
         <Container
           className={`transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             solid ? "pt-2.5 lg:pt-3" : "pt-3 lg:pt-4"
           }`}
         >
           <div
-            className={`pointer-events-auto flex h-[60px] items-center justify-between rounded-[14px] border transition-[background-color,border-color,box-shadow,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`${
+              hiddenBySection && !open ? "pointer-events-none" : "pointer-events-auto"
+            } flex h-[60px] items-center justify-between rounded-[14px] border transition-[background-color,border-color,box-shadow,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               open
                 ? "border-black/[0.08] bg-[#f6f6f2] px-3 shadow-[0_1px_2px_rgba(13,16,18,0.05)] sm:px-4"
                 : scrolled

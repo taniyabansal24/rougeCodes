@@ -1,6 +1,9 @@
 import React, { useRef, useEffect, useCallback } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import visionDiscoveryImg from "../../assets/vision-discovery.jpg";
+import visionLaunchBadgeImg from "../../assets/vision-launch-badge.jpg";
+import visionLaunchStickerImg from "../../assets/vision-launch-sticker.jpg";
 
 // Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
@@ -366,29 +369,26 @@ const VisionSection = () => {
         <img
           ref={image1Ref}
           onLoad={handleImageLoad}
-          src="https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20c9c563084ecccba9_img-06.jpg"
+          src={visionDiscoveryImg}
           loading="eager"
-          srcSet="https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20c9c563084ecccba9_img-06-p-500.jpg 500w, https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20c9c563084ecccba9_img-06-p-800.jpg 800w, https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20c9c563084ecccba9_img-06.jpg 860w"
-          alt="Mockup"
-          className="absolute left-1/2 top-0 w-[clamp(6.5rem,18vw,18rem)] rounded-3xl shadow-2xl"
+          alt="Discovery phase poster mockup"
+          className="absolute left-1/2 top-0 aspect-[3/4] w-[clamp(6.5rem,18vw,18rem)] rounded-3xl object-cover shadow-2xl"
         />
         <img
           ref={image2Ref}
           onLoad={handleImageLoad}
-          src="https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20882f18113efc6658_img-02.jpg"
+          src={visionLaunchBadgeImg}
           loading="eager"
-          srcSet="https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20882f18113efc6658_img-02-p-500.jpg 500w, https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20882f18113efc6658_img-02-p-800.jpg 800w, https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20882f18113efc6658_img-02.jpg 860w"
-          alt="Mockup"
-          className="absolute left-1/2 top-0 w-[clamp(6.5rem,18vw,18rem)] rounded-3xl shadow-2xl"
+          alt="Launch phase lanyard badge mockup"
+          className="absolute left-1/2 top-0 aspect-[3/4] w-[clamp(6.5rem,18vw,18rem)] rounded-3xl object-cover shadow-2xl"
         />
         <img
           ref={image3Ref}
           onLoad={handleImageLoad}
-          src="https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20c48e40bd24eb715c_img-08.jpg"
+          src={visionLaunchStickerImg}
           loading="eager"
-          srcSet="https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20c48e40bd24eb715c_img-08-p-500.jpg 500w, https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20c48e40bd24eb715c_img-08-p-800.jpg 800w, https://cdn.prod.website-files.com/682b7a5d0262d836f09f8093/682b9d20c48e40bd24eb715c_img-08.jpg 860w"
-          alt="Mockup"
-          className="absolute left-1/2 top-0 w-[clamp(6.5rem,18vw,18rem)] rounded-3xl shadow-2xl"
+          alt="Launch phase sticker mockup"
+          className="absolute left-1/2 top-0 aspect-[3/4] w-[clamp(6.5rem,18vw,18rem)] rounded-3xl bg-[linear-gradient(180deg,#e1e1e1_0%,#e2e2e2_50%,#dfdfdf_100%)] object-contain shadow-2xl"
         />
       </div>
     </section>
