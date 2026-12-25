@@ -12,29 +12,56 @@ const ServicesCard = () => {
   const sectionRef = useRef(null);
   const wrapperRef = useRef(null);
   const itemsRef = useRef([]);
+  const pinTriggerRef = useRef(null);
   const [activeAccordion, setActiveAccordion] = useState(null);
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
 
   const toggleAccordion = (serviceIdx, itemIdx) => {
     const key = `${serviceIdx}-${itemIdx}`;
     setActiveAccordion((prev) => (prev === key ? null : key));
   };
 
-  // Scroll to the service section (or specific card on mobile) when navigated with #<service-id>
+  // Scroll to the exact service card when navigated with #<service-id>
   useEffect(() => {
     if (!hash) return;
     const id = decodeURIComponent(hash.slice(1));
-    if (SERVICES_DATA.some((s) => s.id === id)) {
-      const timer = setTimeout(() => {
-        const target =
-          window.innerWidth < 768
-            ? document.getElementById(id)
-            : sectionRef.current;
-        target?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 150);
-      return () => clearTimeout(timer);
-    }
-  }, [hash]);
+    const serviceIdx = SERVICES_DATA.findIndex((s) => s.id === id);
+    if (serviceIdx === -1) return;
+
+    let rafId = 0;
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+      rafId = requestAnimationFrame(() => {
+        if (window.innerWidth < 768) {
+          const el = document.getElementById(id);
+          if (el) {
+            const targetTop = el.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: targetTop, behavior: "auto" });
+            ScrollTrigger.update();
+          }
+          return;
+        }
+
+        const st = pinTriggerRef.current;
+        if (st) {
+          const progress = serviceIdx / SERVICES_DATA.length;
+          const targetY = st.start + (st.end - st.start) * progress;
+          window.scrollTo({ top: targetY, behavior: "auto" });
+          ScrollTrigger.update();
+        } else if (sectionRef.current) {
+          const targetTop =
+            sectionRef.current.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: targetTop, behavior: "auto" });
+          ScrollTrigger.update();
+        }
+      });
+    }, 220);
+
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(rafId);
+    };
+  }, [hash, key]);
 
   // Restore original GSAP ScrollTrigger pinned card-stack animation on desktop/tablet
   useEffect(() => {
@@ -74,6 +101,8 @@ const ServicesCard = () => {
         defaults: { ease: "none" },
       });
 
+      pinTriggerRef.current = timeline.scrollTrigger;
+
       // Hide fixed header while the full-height card deck approaches and stays pinned
       ScrollTrigger.create({
         trigger: timeline.scrollTrigger.spacer || section,
@@ -106,6 +135,7 @@ const ServicesCard = () => {
     });
 
     return () => {
+      pinTriggerRef.current = null;
       setHeaderHidden(false);
       mm.revert();
     };

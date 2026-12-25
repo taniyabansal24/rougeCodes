@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Container from "../components/ui/Container";
 import markDark from "../assets/brand/logo-mark.webp";
+import { SERVICES_DATA } from "../data/services";
 
 function FooterHeading({ children }) {
   return (
@@ -38,16 +39,6 @@ export default function Footer() {
     { to: "/services", label: "Services" },
     { to: "/services#careers", label: "Careers" },
     { to: "/contact", label: "Contact" },
-  ];
-
-  const SERVICES = [
-    { id: "web", title: "Web Development" },
-    { id: "mobile", title: "Mobile Development" },
-    // { id: "iot", title: "IoT Design & Prototyping" },
-    { id: "embedded", title: "Embedded Systems" },
-    // { id: "mvp", title: "MVP Development" },
-    { id: "design", title: "UI/UX & Brand Design" },
-    { id: "ai", title: "AI Tools & Integrations" },
   ];
 
   return (
@@ -165,7 +156,7 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <FooterHeading>Services</FooterHeading>
             <ul className="space-y-1">
-              {SERVICES.map((s) => (
+              {SERVICES_DATA.map((s) => (
                 <FooterLink key={s.id} to={`/services#${s.id}`}>
                   {s.title}
                 </FooterLink>

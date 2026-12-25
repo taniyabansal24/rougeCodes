@@ -1,6 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Container from "../components/ui/Container";
+import { SERVICES_DATA } from "../data/services";
+
+gsap.registerPlugin(ScrollTrigger);
 import markDark from "../assets/brand/logo-mark.webp";
 import markLight from "../assets/brand/logo-mark-light.webp";
 
@@ -65,7 +70,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [hiddenBySection, setHiddenBySection] = useState(false);
   const [open, setOpen] = useState(false);
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const navigate = useNavigate();
   const toggleRef = useRef(null);
   const drawerRef = useRef(null);
@@ -104,20 +109,39 @@ export default function Header() {
     setHiddenBySection(false);
   }
 
-  // Handle hash scrolling on page load/change (e.g., #careers)
+  const scrollToSectionId = useCallback((id) => {
+    ScrollTrigger.refresh();
+    return requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        const targetTop = el.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: targetTop, behavior: "auto" });
+        ScrollTrigger.update();
+        setHiddenBySection(false);
+      }
+    });
+  }, []);
+
+  // Handle hash scrolling on page load/change (e.g., #careers) after ScrollTrigger pins settle
   useEffect(() => {
-    if (hash) {
-      const id = decodeURIComponent(hash.slice(1));
-      const attempt = () => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      };
-      const timer = setTimeout(attempt, 200);
-      return () => clearTimeout(timer);
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+
+    // Service card IDs on /services are handled directly by ServicesCard's pinned timeline
+    if (pathname === "/services" && SERVICES_DATA.some((s) => s.id === id)) {
+      return;
     }
-  }, [pathname, hash]);
+
+    let rafId = 0;
+    const timer = setTimeout(() => {
+      rafId = scrollToSectionId(id);
+    }, 220);
+
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(rafId);
+    };
+  }, [pathname, hash, key, scrollToSectionId]);
 
   // Drawer accessibility: lock background scroll, Esc to close, focus trap
   useEffect(() => {
@@ -166,10 +190,7 @@ export default function Header() {
     setOpen(false);
     if (pathname === "/services") {
       e.preventDefault();
-      const section = document.getElementById("careers");
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth" });
-      }
+      scrollToSectionId("careers");
     } else {
       navigate("/services#careers");
     }

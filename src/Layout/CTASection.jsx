@@ -102,19 +102,24 @@ const CTASection = () => {
 
     // Refresh ScrollTrigger after fonts, images, and layout settle
     const refresh = () => ScrollTrigger.refresh();
+    const refreshIfNoHash = () => {
+      if (!window.location.hash) {
+        ScrollTrigger.refresh();
+      }
+    };
 
     if (document.fonts?.ready) {
-      document.fonts.ready.then(refresh);
+      document.fonts.ready.then(refreshIfNoHash);
     }
-    window.addEventListener("load", refresh);
+    window.addEventListener("load", refreshIfNoHash);
 
     const timer1 = setTimeout(refresh, 100);
-    const timer2 = setTimeout(refresh, 500);
+    const timer2 = setTimeout(refreshIfNoHash, 500);
 
     return () => {
       clearTimeout(timer1);
       clearTimeout(timer2);
-      window.removeEventListener("load", refresh);
+      window.removeEventListener("load", refreshIfNoHash);
       ctx.revert();
     };
   }, []);

@@ -2,6 +2,9 @@ import React, { useState, useEffect, useRef } from "react";
 import Container from "../ui/Container";
 import trustyMoney from "../../assets/trustyMoney.png";
 import cafeFlow from "../../assets/cafeFlow.png";
+import rougeClasses from "../../../public/rougeClasses.jpeg";
+import radheyCoaching from "../../../public/radheyCoaching.jpeg";
+
 import {
   GraduationCap,
   BookOpen,
@@ -27,14 +30,14 @@ const Project = () => {
       title: "RougeClasses",
       category: "SaaS Product, EdTech",
       icon: "graduation-cap",
-      image: trustyMoney,
+      image: rougeClasses,
     },
     {
       id: 2,
       title: "Radhey Coaching",
       category: "Frontend Development, SaaS Integration",
       icon: "book-open",
-      image: cafeFlow,
+      image: radheyCoaching,
     },
     {
       id: 3,
@@ -195,9 +198,8 @@ const Project = () => {
                   {/* Mobile & Tablet Inline Preview (non-overlapping normal flow) */}
                   <div className="mt-4 lg:hidden">
                     <div
-                      className={`overflow-hidden rounded-xl border transition-colors duration-300 aspect-[16/10] max-h-48 w-full max-w-md ${
-                        isActive ? "border-white/25" : "border-black/10"
-                      }`}
+                      className={`overflow-hidden rounded-xl border transition-colors duration-300 aspect-[16/10] max-h-48 w-full max-w-md ${isActive ? "border-white/25" : "border-black/10"
+                        }`}
                     >
                       <picture>
                         <source srcSet={project.imageSrcset} type="image/png" />
