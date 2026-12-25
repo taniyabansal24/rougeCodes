@@ -190,10 +190,23 @@ export default function Header() {
     setOpen(false);
     if (pathname === "/services") {
       e.preventDefault();
+      if (hash !== "#careers") {
+        navigate("/services#careers", { replace: true });
+      }
       scrollToSectionId("careers");
     } else {
       navigate("/services#careers");
     }
+  };
+
+  const isNavItemActive = (item, routerActive) => {
+    if (item.to === "/services#careers") {
+      return pathname === "/services" && hash === "#careers";
+    }
+    if (item.to === "/services") {
+      return pathname === "/services" && hash !== "#careers";
+    }
+    return routerActive;
   };
 
   const navItems = [
@@ -249,25 +262,16 @@ export default function Header() {
                       to={item.to}
                       end={item.to === "/"}
                       onClick={item.onClick}
-                      className={({ isActive }) =>
-                        `relative flex h-9 items-center rounded-full px-3.5 text-[0.95rem] tracking-[-0.01em] transition-colors duration-200 ${
-                          isActive
-                            ? "text-[#15191c] font-medium"
+                      className={({ isActive }) => {
+                        const active = isNavItemActive(item, isActive);
+                        return `relative flex h-9 items-center rounded-full px-3.5 text-[0.95rem] tracking-[-0.01em] transition-colors duration-200 ${
+                          active
+                            ? "text-[#357f20] font-semibold"
                             : "text-[#5b636b] hover:bg-black/[0.04] hover:text-[#15191c]"
-                        }`
-                      }
+                        }`;
+                      }}
                     >
-                      {({ isActive }) => (
-                        <>
-                          {item.label}
-                          <span
-                            aria-hidden="true"
-                            className={`absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#357f20] transition-all duration-300 ${
-                              isActive ? "scale-100 opacity-100" : "scale-0 opacity-0"
-                            }`}
-                          />
-                        </>
-                      )}
+                      {item.label}
                     </NavLink>
                   </li>
                 ))}
@@ -333,31 +337,35 @@ export default function Header() {
                     if (item.onClick) item.onClick(e);
                     setOpen(false);
                   }}
-                  className={({ isActive }) =>
-                    `group flex items-center justify-between py-4 text-[clamp(1.75rem,6vw,2.5rem)] font-semibold tracking-[-0.035em] transition-colors ${
-                      isActive ? "text-[#15191c]" : "text-[#5b636b] hover:text-[#15191c]"
-                    }`
-                  }
+                  className={({ isActive }) => {
+                    const active = isNavItemActive(item, isActive);
+                    return `group flex items-center justify-between py-4 text-[clamp(1.75rem,6vw,2.5rem)] font-semibold tracking-[-0.035em] transition-colors ${
+                      active ? "text-[#357f20]" : "text-[#5b636b] hover:text-[#15191c]"
+                    }`;
+                  }}
                 >
-                  {({ isActive }) => (
-                    <>
-                      <span className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs uppercase text-[#8a9299]">0{i + 1}</span>
-                        {item.label}
-                      </span>
-                      <span
-                        className={`grid h-9 w-9 place-items-center rounded-full border transition-all duration-300 ${
-                          isActive
-                            ? "border-[#357f20] bg-[#357f20] text-white"
-                            : "border-black/15 text-[#5b636b] group-hover:border-[#357f20] group-hover:text-[#357f20]"
-                        }`}
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                      </span>
-                    </>
-                  )}
+                  {({ isActive }) => {
+                    const active = isNavItemActive(item, isActive);
+                    return (
+                      <>
+                        <span className="flex items-baseline gap-4">
+                          <span className="font-mono text-xs uppercase text-[#8a9299]">0{i + 1}</span>
+                          {item.label}
+                        </span>
+                        <span
+                          className={`grid h-9 w-9 place-items-center rounded-full border transition-all duration-300 ${
+                            active
+                              ? "border-[#357f20] bg-[#357f20] text-white"
+                              : "border-black/15 text-[#5b636b] group-hover:border-[#357f20] group-hover:text-[#357f20]"
+                          }`}
+                        >
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                          </svg>
+                        </span>
+                      </>
+                    );
+                  }}
                 </NavLink>
               </li>
             ))}
