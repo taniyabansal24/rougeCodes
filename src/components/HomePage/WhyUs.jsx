@@ -92,18 +92,18 @@ const ProgressCard = ({ percentage = 92, description, delay = 0 }) => {
         }`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      <div className="bg-surface p-8 rounded-2xl shadow-lg hover-lift transition-all duration-300">
+      <div className="bg-surface p-5 sm:p-8 rounded-2xl shadow-lg hover-lift transition-all duration-300">
         {/* TOP GRID */}
-        <div className="grid grid-cols-12 items-center gap-6 mb-2">
+        <div className="grid grid-cols-12 items-center gap-3 sm:gap-6 mb-2">
           {/* BIG NUMBER */}
-          <div className="col-span-7">
+          <div className="col-span-5 sm:col-span-7">
             <div className="card-title text-high shrink-0">
               <span>Impact</span>
             </div>
           </div>
 
           {/* PROGRESS AREA */}
-          <div className="col-span-5 flex items-center gap-4">
+          <div className="col-span-7 sm:col-span-5 flex items-center gap-2.5 sm:gap-4">
             {/* PROGRESS BAR */}
             <div className="flex-1 bg-gray-200 rounded-full p-1.25 shadow-inner">
               <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
@@ -163,11 +163,11 @@ const UsersCard = ({ count = 100, suffix = "+", description, images = [], delay 
         }`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      <div className="bg-surface p-8 rounded-2xl shadow-lg hover-lift transition-all duration-300">
+      <div className="bg-surface p-5 sm:p-8 rounded-2xl shadow-lg hover-lift transition-all duration-300">
         {/* TOP GRID */}
-        <div className="grid grid-cols-12 items-center gap-6 mb-2">
+        <div className="grid grid-cols-12 items-center gap-3 sm:gap-6 mb-2">
           {/* LEFT SIDE - BIG NUMBER */}
-          <div className="col-span-7">
+          <div className="col-span-6 sm:col-span-7">
             <div className="card-title text-high">
               <span>{displayCount}</span>
               <span className="ml-1">{suffix}</span>
@@ -175,7 +175,7 @@ const UsersCard = ({ count = 100, suffix = "+", description, images = [], delay 
           </div>
 
           {/* RIGHT SIDE - USER AVATARS */}
-          <div className="col-span-5 flex items-center justify-end -space-x-3">
+          <div className="col-span-6 sm:col-span-5 flex items-center justify-end -space-x-3">
             {images.map((img, idx) => (
               <img
                 key={idx}
@@ -228,9 +228,9 @@ const StatsCard = ({ count = 30, suffix = "K", description, icon, delay = 0 }) =
         }`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      <div className="bg-surface p-8 rounded-2xl shadow-lg hover-lift transition-all duration-300">
+      <div className="bg-surface p-5 sm:p-8 rounded-2xl shadow-lg hover-lift transition-all duration-300">
         {/* TOP GRID */}
-        <div className="grid grid-cols-12 items-center gap-6 mb-2">
+        <div className="grid grid-cols-12 items-center gap-3 sm:gap-6 mb-2">
           {/* LEFT SIDE - BIG NUMBER */}
           <div className="col-span-7">
             <div className="card-title text-high">

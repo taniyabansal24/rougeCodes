@@ -317,10 +317,10 @@ const VisionSection = () => {
               ref={(el) => (textLinesRef.current[index] = el)}
               className="relative"
             >
-              <h2 className="section-heading text-low opacity-30 absolute left-1/2 -translate-x-1/2 whitespace-nowrap">
+              <h2 className="section-heading text-[clamp(1.75rem,8.5vw,2.75rem)] md:text-6xl lg:text-7xl text-low opacity-30 absolute left-1/2 -translate-x-1/2 whitespace-nowrap">
                 {text}
               </h2>
-              <h2 className="section-heading text-high relative left-1/2 -translate-x-1/2 w-fit whitespace-nowrap">
+              <h2 className="section-heading text-[clamp(1.75rem,8.5vw,2.75rem)] md:text-6xl lg:text-7xl text-high relative left-1/2 -translate-x-1/2 w-fit whitespace-nowrap">
                 {text}
               </h2>
             </div>

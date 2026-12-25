@@ -135,20 +135,23 @@ const Project = () => {
                 role="listitem"
                 data-index={index}
                 ref={(el) => (rowsRef.current[index] = el)}
+                onClick={() => setActiveProject(index)}
                 className={`relative w-full transition-all duration-700 ease-out cursor-pointer ${isActive
                   ? "bg-[#8ba888] text-white"
                   : "bg-white text-black hover:bg-gray-50"
                   }`}
               >
-                <Container className="py-8 md:py-10">
-                  <div className="flex items-center justify-between">
+                <Container className="py-6 sm:py-8 md:py-10">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     {/* Title and Category Section */}
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <div className="relative w-6 h-6 shrink-0">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                        <div className="relative h-5 w-5 shrink-0 sm:h-6 sm:w-6">
                           {renderIcon(project.icon, isActive)}
                         </div>
-                        <h3 className="card-title">{project.title}</h3>
+                        <h3 className="card-title min-w-0 break-words text-2xl sm:text-3xl md:text-4xl">
+                          {project.title}
+                        </h3>
                         <span className="subheading hidden md:inline text-low">
                           —
                         </span>
@@ -158,42 +161,62 @@ const Project = () => {
                         >
                           {project.category}
                         </span>
-                        {/* Mobile category */}
-                        <span
-                          className={`subheading md:hidden w-full transition-colors duration-300 ${isActive ? "text-low" : "text-mid"
-                            } mt-1`}
-                        >
-                          {project.category}
-                        </span>
                       </div>
+                      {/* Mobile & small-tablet category */}
+                      <p
+                        className={`mt-1.5 text-sm sm:text-base md:hidden transition-colors duration-300 ${isActive ? "text-white/85" : "text-mid"
+                          }`}
+                      >
+                        {project.category}
+                      </p>
                     </div>
 
                     {/* Contact Button */}
-                    <div className="shrink-0 ml-6">
+                    <div className="shrink-0 self-start sm:self-auto sm:ml-6">
                       <a
                         href={`mailto:matthisgarnier.contact@gmail.com?subject=I%20loved%20${encodeURIComponent(project.title)}%20project%2C%20Matthis%20!`}
-                        className={`inline-flex items-center gap-2 px-4 py-2 subheading border rounded-full transition-all duration-500 hover:scale-105 ${isActive
+                        onClick={(e) => e.stopPropagation()}
+                        className={`inline-flex items-center gap-2 px-4 py-2 text-sm sm:text-base border rounded-full transition-all duration-300 hover:scale-105 ${isActive
                           ? "border-white text-white hover:bg-white hover:text-black"
                           : "border-current text-current hover:bg-gray-100"
                           }`}
                       >
-                        <div className="w-4 h-4">
+                        <div className="h-4 w-4 shrink-0">
                           <Lock
                             className={`w-full h-full ${isActive ? "text-white" : "text-current"}`}
                             strokeWidth={1.6}
                           />
                         </div>
-                        <span className="subheading">Contact</span>
+                        <span>Contact</span>
                       </a>
+                    </div>
+                  </div>
+
+                  {/* Mobile & Tablet Inline Preview (non-overlapping normal flow) */}
+                  <div className="mt-4 lg:hidden">
+                    <div
+                      className={`overflow-hidden rounded-xl border transition-colors duration-300 aspect-[16/10] max-h-48 w-full max-w-md ${
+                        isActive ? "border-white/25" : "border-black/10"
+                      }`}
+                    >
+                      <picture>
+                        <source srcSet={project.imageSrcset} type="image/png" />
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      </picture>
                     </div>
                   </div>
                 </Container>
 
-                {/* Floating Image */}
+                {/* Desktop Floating Image (preserved unchanged on lg+) */}
                 <div
-                  className={`absolute right-[12%] md:right-[18%] lg:right-[22%] 
+                  className={`hidden lg:block absolute lg:right-[22%] 
   top-1/2 -translate-y-1/2 
-  w-50  h-68 
+  w-50 h-68 
   overflow-hidden z-20 pointer-events-none 
   transition-all duration-700 ease-out will-change-transform 
   ${isActive

@@ -224,31 +224,29 @@ export default function Process({ tone = "dark", eyebrow = "How we work" }) {
           {PROCESS.map((step, i) => (
             <li
               key={step.index}
-              className="relative pb-10 pl-14 last:pb-0 lg:pb-0 lg:pl-0 group"
+              className="relative pb-10 pl-14 sm:pl-16 last:pb-0 lg:pb-0 lg:pl-0 group"
             >
               {/* Step Number Badge */}
-              <div className="relative z-10">
-                <div className="absolute left-0 top-0 lg:relative">
-                  <span
-                    ref={(el) => (badgeRefs.current[i] = el)}
-                    className={`grid h-10 w-10 place-items-center rounded-full border text-[0.82rem] font-medium transition-colors ${
-                      hasStarted
-                        ? "border-[#6cbd4a] bg-[#6cbd4a] text-[#0d1012] font-semibold duration-300"
-                        : "border-white/15 bg-[#0d1012] text-[#717a82] duration-0"
-                    }`}
-                    style={{
-                      fontFamily: '"Inter Tight", sans-serif',
-                      transitionDelay: hasStarted ? `${i * 600}ms` : "0ms",
-                    }}
-                  >
-                    {step.index}
-                  </span>
-                </div>
+              <div className="absolute left-0 top-0 z-10 lg:relative">
+                <span
+                  ref={(el) => (badgeRefs.current[i] = el)}
+                  className={`grid h-10 w-10 place-items-center rounded-full border text-[0.82rem] font-medium transition-colors ${
+                    hasStarted
+                      ? "border-[#6cbd4a] bg-[#6cbd4a] text-[#0d1012] font-semibold duration-300"
+                      : "border-white/15 bg-[#0d1012] text-[#717a82] duration-0"
+                  }`}
+                  style={{
+                    fontFamily: '"Inter Tight", sans-serif',
+                    transitionDelay: hasStarted ? `${i * 600}ms` : "0ms",
+                  }}
+                >
+                  {step.index}
+                </span>
               </div>
 
               {/* Step Content */}
               <div
-                className="pt-1.5 lg:mt-7 lg:pt-0"
+                className="min-w-0 pt-1 lg:mt-7 lg:pt-0"
                 style={{
                   transitionDelay: hasStarted ? `${i * 600}ms` : "0ms",
                 }}

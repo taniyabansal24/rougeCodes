@@ -145,121 +145,121 @@ export const wireframeStyles = `
 
 /* Mobile wireframe keyframes */
 @keyframes wfMobBack {
-  0%, 36% { stroke-dashoffset: 100; opacity: 0; }
-  37% { opacity: 0.45; }
-  46%, 88% { stroke-dashoffset: 0; opacity: 0.45; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  2% { opacity: 0.45; }
+  10%, 88% { stroke-dashoffset: 0; opacity: 0.45; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMobFront {
-  0%, 40% { stroke-dashoffset: 100; opacity: 0; }
-  41% { opacity: 1; }
-  51%, 88% { stroke-dashoffset: 0; opacity: 1; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 4% { stroke-dashoffset: 100; opacity: 0; }
+  5% { opacity: 1; }
+  15%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMobSpeaker {
-  0%, 46% { stroke-dashoffset: 100; opacity: 0; }
-  47% { opacity: 0.8; }
-  52%, 88% { stroke-dashoffset: 0; opacity: 0.8; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 10% { stroke-dashoffset: 100; opacity: 0; }
+  11% { opacity: 0.8; }
+  16%, 88% { stroke-dashoffset: 0; opacity: 0.8; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMobHeroBox {
-  0%, 48% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; }
-  49% { opacity: 1; }
-  57% { stroke-dashoffset: 0; fill-opacity: 0; }
-  62%, 88% { stroke-dashoffset: 0; fill-opacity: 0.10; opacity: 1; }
-  93%, 100% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; }
+  0%, 12% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; }
+  13% { opacity: 1; }
+  21% { stroke-dashoffset: 0; fill-opacity: 0; }
+  26%, 88% { stroke-dashoffset: 0; fill-opacity: 0.10; opacity: 1; }
+  94%, 100% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; }
 }
 
 @keyframes wfMobLine1 {
-  0%, 54% { stroke-dashoffset: 100; opacity: 0; }
-  55% { opacity: 0.6; }
-  60%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 18% { stroke-dashoffset: 100; opacity: 0; }
+  19% { opacity: 0.6; }
+  24%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMobLine2 {
-  0%, 56% { stroke-dashoffset: 100; opacity: 0; }
-  57% { opacity: 0.6; }
-  62%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 20% { stroke-dashoffset: 100; opacity: 0; }
+  21% { opacity: 0.6; }
+  26%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMobLine3 {
-  0%, 58% { stroke-dashoffset: 100; opacity: 0; }
-  59% { opacity: 0.6; }
-  64%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 22% { stroke-dashoffset: 100; opacity: 0; }
+  23% { opacity: 0.6; }
+  28%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMobLine4 {
-  0%, 60% { stroke-dashoffset: 100; opacity: 0; }
-  61% { opacity: 0.6; }
-  66%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 24% { stroke-dashoffset: 100; opacity: 0; }
+  25% { opacity: 0.6; }
+  30%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 /* Floating Notification Badge timeline (entire group) */
 @keyframes wfBadgeGroupTimeline {
-  0%, 61% {
+  0%, 25% {
     opacity: 0;
     transform: translateY(3px);
     pointer-events: none;
   }
-  63% {
+  28% {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
   }
-  75% {
+  70% {
     transform: translateY(0);
   }
-  81% {
+  78% {
     transform: translateY(-3.5px);
   }
   88% {
     opacity: 1;
     transform: translateY(0);
   }
-  93%, 100% {
+  94%, 100% {
     opacity: 0;
     transform: translateY(3px);
   }
 }
 
 @keyframes wfMobBadgeBox {
-  0%, 61% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; }
-  62% { opacity: 1; }
-  69% { stroke-dashoffset: 0; fill-opacity: 0; }
-  72%, 88% { stroke-dashoffset: 0; fill-opacity: 0.95; opacity: 1; }
-  93%, 100% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; }
+  0%, 25% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; }
+  26% { opacity: 1; }
+  33% { stroke-dashoffset: 0; fill-opacity: 0; }
+  36%, 88% { stroke-dashoffset: 0; fill-opacity: 0.95; opacity: 1; }
+  94%, 100% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; }
 }
 
 /* Green dot line-drawing and subtle glow animation */
 @keyframes wfMobBadgeDot {
-  0%, 64% {
+  0%, 28% {
     stroke-dashoffset: 100;
     fill-opacity: 0;
     opacity: 0;
     transform: scale(0.6);
   }
-  65% {
+  29% {
     opacity: 1;
   }
-  70% {
+  34% {
     stroke-dashoffset: 0;
     fill-opacity: 0.18;
     transform: scale(1);
     opacity: 1;
   }
-  75%, 88% {
+  39%, 88% {
     stroke-dashoffset: 0;
     fill-opacity: 0.25;
     opacity: 1;
   }
-  93%, 100% {
+  94%, 100% {
     stroke-dashoffset: 100;
     fill-opacity: 0;
     opacity: 0;
@@ -268,44 +268,47 @@ export const wireframeStyles = `
 }
 
 @keyframes wfMobBadgeLine1 {
-  0%, 67% { stroke-dashoffset: 100; opacity: 0; }
-  68% { opacity: 0.6; }
-  73%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 31% { stroke-dashoffset: 100; opacity: 0; }
+  32% { opacity: 0.6; }
+  37%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMobBadgeLine2 {
-  0%, 69% { stroke-dashoffset: 100; opacity: 0; }
-  70% { opacity: 0.6; }
-  75%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 33% { stroke-dashoffset: 100; opacity: 0; }
+  34% { opacity: 0.6; }
+  39%, 88% { stroke-dashoffset: 0; opacity: 0.6; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMobFab {
-  0%, 65% {
+  0%, 29% {
     stroke-dashoffset: 100;
     fill-opacity: 0;
     opacity: 0;
     transform: scale(1);
   }
-  66% {
+  30% {
     opacity: 1;
   }
-  73% {
+  37% {
     stroke-dashoffset: 0;
     fill-opacity: 0;
     transform: scale(1);
   }
-  77% {
+  41% {
     stroke-dashoffset: 0;
     fill-opacity: 0.16;
     opacity: 1;
     transform: scale(1);
   }
-  81% {
+  72% {
+    transform: scale(1);
+  }
+  78% {
     transform: scale(1.08);
   }
-  85% {
+  84% {
     transform: scale(1);
   }
   88% {
@@ -313,7 +316,7 @@ export const wireframeStyles = `
     fill-opacity: 0.16;
     opacity: 1;
   }
-  93%, 100% {
+  94%, 100% {
     stroke-dashoffset: 100;
     fill-opacity: 0;
     opacity: 0;
@@ -429,66 +432,67 @@ export const wireframeStyles = `
 
 /* ================= Card 05: MVP Art (Dark Card) ================= */
 @keyframes wfMvpAxis {
-  0%, 51% { stroke-dashoffset: 100; opacity: 0; }
-  52% { opacity: 0.4; }
-  60%, 88% { stroke-dashoffset: 0; opacity: 0.4; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  2% { opacity: 0.4; }
+  10%, 88% { stroke-dashoffset: 0; opacity: 0.4; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMvpCurve {
-  0%, 54% { stroke-dashoffset: 100; opacity: 0; }
-  55% { opacity: 0.65; }
-  70%, 88% { stroke-dashoffset: 0; opacity: 0.65; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 4% { stroke-dashoffset: 100; opacity: 0; }
+  6% { opacity: 0.65; }
+  24%, 88% { stroke-dashoffset: 0; opacity: 0.65; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMvpIdeaNode {
-  0%, 57% { stroke-dashoffset: 100; opacity: 0; }
-  58% { opacity: 1; }
-  63%, 88% { stroke-dashoffset: 0; opacity: 1; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 8% { stroke-dashoffset: 100; opacity: 0; }
+  10% { opacity: 1; }
+  16%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMvpProtoNode {
-  0%, 62% { stroke-dashoffset: 100; opacity: 0; }
-  63% { opacity: 1; }
-  68%, 88% { stroke-dashoffset: 0; opacity: 1; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 14% { stroke-dashoffset: 100; opacity: 0; }
+  16% { opacity: 1; }
+  22%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes wfMvpTargetRing {
-  0%, 67% { stroke-dashoffset: 100; opacity: 0; transform: scale(0.85); }
-  68% { opacity: 0.35; }
-  75% { stroke-dashoffset: 0; opacity: 0.35; transform: scale(1); }
-  79% { transform: scale(1.15); opacity: 0.55; }
+  0%, 20% { stroke-dashoffset: 100; opacity: 0; transform: scale(0.85); }
+  22% { opacity: 0.35; }
+  30% { stroke-dashoffset: 0; opacity: 0.35; transform: scale(1); }
+  70% { transform: scale(1); opacity: 0.35; }
+  77% { transform: scale(1.15); opacity: 0.55; }
   84% { transform: scale(1); opacity: 0.35; }
   88% { opacity: 0.35; }
-  93%, 100% { stroke-dashoffset: 100; opacity: 0; transform: scale(0.85); }
+  94%, 100% { stroke-dashoffset: 100; opacity: 0; transform: scale(0.85); }
 }
 
 @keyframes wfMvpTargetCore {
-  0%, 69% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; transform: scale(0.5); }
-  70% { opacity: 1; }
-  76%, 88% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; transform: scale(1); }
-  93%, 100% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; transform: scale(0.5); }
+  0%, 22% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; transform: scale(0.5); }
+  24% { opacity: 1; }
+  31%, 88% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; transform: scale(1); }
+  94%, 100% { stroke-dashoffset: 100; fill-opacity: 0; opacity: 0; transform: scale(0.5); }
 }
 
 @keyframes wfMvpIdeaText {
-  0%, 57% { opacity: 0; transform: translateY(2px); }
-  63%, 88% { opacity: 0.7; transform: translateY(0); }
-  93%, 100% { opacity: 0; transform: translateY(2px); }
+  0%, 8% { opacity: 0; transform: translateY(2px); }
+  16%, 88% { opacity: 0.7; transform: translateY(0); }
+  94%, 100% { opacity: 0; transform: translateY(2px); }
 }
 
 @keyframes wfMvpProtoText {
-  0%, 62% { opacity: 0; transform: translateY(2px); }
-  68%, 88% { opacity: 0.7; transform: translateY(0); }
-  93%, 100% { opacity: 0; transform: translateY(2px); }
+  0%, 14% { opacity: 0; transform: translateY(2px); }
+  22%, 88% { opacity: 0.7; transform: translateY(0); }
+  94%, 100% { opacity: 0; transform: translateY(2px); }
 }
 
 @keyframes wfMvpLabelText {
-  0%, 70% { opacity: 0; transform: translateY(2px); }
-  76%, 88% { opacity: 1; transform: translateY(0); }
-  93%, 100% { opacity: 0; transform: translateY(2px); }
+  0%, 24% { opacity: 0; transform: translateY(2px); }
+  32%, 88% { opacity: 1; transform: translateY(0); }
+  94%, 100% { opacity: 0; transform: translateY(2px); }
 }
 
 /* Base class: All animated strokes start strictly invisible */

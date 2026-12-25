@@ -12,15 +12,12 @@ const ServicesCard = () => {
   const sectionRef = useRef(null);
   const wrapperRef = useRef(null);
   const itemsRef = useRef([]);
-  const [openIndexes, setOpenIndexes] = useState({});
+  const [activeAccordion, setActiveAccordion] = useState(null);
   const { hash } = useLocation();
 
   const toggleAccordion = (serviceIdx, itemIdx) => {
     const key = `${serviceIdx}-${itemIdx}`;
-    setOpenIndexes((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+    setActiveAccordion((prev) => (prev === key ? null : key));
   };
 
   // Scroll to the service section (or specific card on mobile) when navigated with #<service-id>
@@ -135,7 +132,7 @@ const ServicesCard = () => {
       {/* Scroll Section with full-height, full-width pinned cards on md+, natural stack on mobile */}
       <div
         ref={sectionRef}
-        className="w-full px-2 sm:px-3 md:h-screen md:p-0"
+        className="w-full px-2 sm:px-3 md:h-[max(100vh,41rem)] md:p-0"
       >
         <div
           ref={wrapperRef}
@@ -175,10 +172,10 @@ const ServicesCard = () => {
               />
 
               {/* Foreground Content Layer */}
-              <div className="relative z-[2] col-start-1 row-start-1 flex h-full min-h-0 w-full max-w-[640px] flex-col justify-between overflow-y-auto p-6 sm:p-8 lg:px-14 lg:py-10">
+              <div className="relative z-[2] col-start-1 row-start-1 flex w-full max-w-[640px] flex-col justify-center p-6 sm:p-8 lg:px-14 lg:py-10">
                 <div>
                   {/* Number Badge & Subtitle */}
-                  <div className="mb-3 flex items-center gap-3.5 sm:mb-3.5">
+                  <div className="mb-3.5 flex items-center gap-3.5 sm:mb-4">
                     <div
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold sm:h-11 sm:w-11 sm:text-base"
                       style={{
@@ -197,21 +194,20 @@ const ServicesCard = () => {
                   </div>
 
                   {/* Service Heading */}
-                  <h2 className="card-title text-accent mb-2 sm:mb-2.5">
+                  <h2 className="card-title text-accent mb-2.5 sm:mb-3">
                     {service.title}
                   </h2>
 
                   {/* Service Description */}
-                  <p className="mb-3.5 max-w-[560px] text-sm leading-relaxed text-white/90 sm:mb-4 sm:text-[0.95rem]">
+                  <p className="mb-4 max-w-[560px] text-sm leading-relaxed text-white/90 sm:mb-5 sm:text-[0.95rem]">
                     {service.pageDescription}
                   </p>
 
                   {/* Sub-Services Accordion */}
                   <div className="w-full max-w-[560px]">
                     {service.accordionItems.map((item, itemIdx) => {
-                      const isOpen = Boolean(
-                        openIndexes[`${serviceIdx}-${itemIdx}`],
-                      );
+                      const isOpen =
+                        activeAccordion === `${serviceIdx}-${itemIdx}`;
                       return (
                         <div
                           key={itemIdx}
@@ -260,7 +256,7 @@ const ServicesCard = () => {
                 </div>
 
                 {/* Card Footer & CTA */}
-                <div className="mb-12 max-w-[560px]">
+                <div className="pt-6 sm:pt-7 max-w-[560px]">
                   <p className="text-xs leading-relaxed text-[#9ca3af] sm:text-sm">
                     {service.closingNote}
                   </p>

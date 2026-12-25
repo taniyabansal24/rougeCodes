@@ -824,7 +824,7 @@ const Services = () => {
                     {/* CTA Button */}
                     <div className="pt-6 mt-auto">
                       <Link
-                        to={`/services#${service.id}`}
+                        to={`/services`}
                         className={`group inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-medium text-sm transition-all duration-300 ${dark
                           ? "bg-[#6cbd4a] text-[#0d1012] hover:bg-white hover:shadow-lg"
                           : "bg-[#15191c] text-white hover:bg-[#357f20] hover:shadow-lg"
