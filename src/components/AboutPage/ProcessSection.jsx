@@ -1,6 +1,11 @@
 // components/AboutPage/ProcessSection.jsx
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import processDiscoveryImg from "../../assets/process-discovery.jpg";
+import processStrategyImg from "../../assets/process-strategy.jpg";
+import processDesignImg from "../../assets/process-design.jpg";
+import processDevelopmentImg from "../../assets/process-development.jpg";
+import processLaunchImg from "../../assets/process-launch.jpg";
 
 const ProcessSection = () => {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -138,8 +143,7 @@ const ProcessSection = () => {
           from the start.
         </>
       ),
-      image:
-        "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c652faddc427986bc208_Services%20Image1.jpg",
+      image: processDiscoveryImg,
       link: "/services/web-design",
     },
     {
@@ -156,8 +160,7 @@ const ProcessSection = () => {
           with your objectives.
         </>
       ),
-      image:
-        "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c652c1e25073a0538410_Services%20Image2.jpg",
+      image: processStrategyImg,
       link: "/services/web-development",
     },
     {
@@ -173,8 +176,7 @@ const ProcessSection = () => {
           </span>
         </>
       ),
-      image:
-        "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c6521cb67e81661aaad8_Services%20Image3.jpg",
+      image: processDesignImg,
       link: "/services/branding",
     },
     {
@@ -190,8 +192,7 @@ const ProcessSection = () => {
           </span>
         </>
       ),
-      image:
-        "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c652566a0be2eda8c9c1_Services%20Image4.jpg",
+      image: processDevelopmentImg,
       link: "/services/product-design",
     },
     {
@@ -207,8 +208,7 @@ const ProcessSection = () => {
           </span>
         </>
       ),
-      image:
-        "https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/68a8c6521cb67e81661aaad8_Services%20Image3.jpg",
+      image: processLaunchImg,
       link: "/services/branding",
     },
   ];

@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Container from "../ui/Container";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,7 +78,7 @@ const StatsSection = () => {
 
   return (
     <section ref={sectionRef} className="relative">
-      <div className="container mx-auto px-4">
+      <Container>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
             <div
@@ -92,7 +93,7 @@ const StatsSection = () => {
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 };
