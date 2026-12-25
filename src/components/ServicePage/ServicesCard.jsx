@@ -28,10 +28,11 @@ const ServicesCard = () => {
     const serviceIdx = SERVICES_DATA.findIndex((s) => s.id === id);
     if (serviceIdx === -1) return;
 
-    let rafId = 0;
-    const timer = setTimeout(() => {
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
       ScrollTrigger.refresh();
-      rafId = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
         if (window.innerWidth < 768) {
           const el = document.getElementById(id);
           if (el) {
@@ -55,11 +56,11 @@ const ServicesCard = () => {
           ScrollTrigger.update();
         }
       });
-    }, 220);
+    });
 
     return () => {
-      clearTimeout(timer);
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
     };
   }, [hash, key]);
 

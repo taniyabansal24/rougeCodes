@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./Layout/Header";
 import Footer from "./Layout/Footer";
@@ -9,9 +9,15 @@ import ServicePage from "./pages/ServicePage";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
+  const prevPathnameRef = useRef(pathname);
 
-  useEffect(() => {
-    if (!hash) {
+  useLayoutEffect(() => {
+    const pathChanged = prevPathnameRef.current !== pathname;
+    prevPathnameRef.current = pathname;
+
+    // Always reset scroll before GSAP ScrollTriggers mount on a new route so
+    // pinned sections (e.g. CTASection) never initialize pinned at stale offsets.
+    if (pathChanged || !hash) {
       window.scrollTo(0, 0);
     }
   }, [pathname, hash]);

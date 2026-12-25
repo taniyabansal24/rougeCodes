@@ -132,14 +132,15 @@ export default function Header() {
       return;
     }
 
-    let rafId = 0;
-    const timer = setTimeout(() => {
-      rafId = scrollToSectionId(id);
-    }, 220);
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = scrollToSectionId(id);
+    });
 
     return () => {
-      clearTimeout(timer);
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
     };
   }, [pathname, hash, key, scrollToSectionId]);
 
