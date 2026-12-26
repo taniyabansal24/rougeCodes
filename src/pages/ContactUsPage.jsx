@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Container from "../components/ui/Container";
 
 const ContactUsPage = () => {
   const [formData, setFormData] = useState({
@@ -48,7 +49,7 @@ const ContactUsPage = () => {
   return (
     <div className="min-h-screen section">
       {/* Header Section */}
-      <div className="container mx-auto px-4 pt-20 pb-12 max-w-3xl">
+      <Container size="sm" className="pt-20 pb-12">
         <div className="text-center">
           <span className="text-body-sm text-accent mb-3 inline-block tracking-wide uppercase font-medium">
             Contact Us
@@ -60,10 +61,10 @@ const ContactUsPage = () => {
             our team is ready to help.
           </p>
         </div>
-      </div>
+      </Container>
 
       {/* Contact Form Section */}
-      <div className="container mx-auto px-4 pb-28 max-w-5xl">
+      <Container size="md" className="pb-28">
         <div className="rounded-3xl border border-border/50 p-8 md:p-10">
           <form onSubmit={handleSubmit} className="space-y-9">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-9">
@@ -230,10 +231,10 @@ const ContactUsPage = () => {
             )}
           </form>
         </div>
-      </div>
+      </Container>
 
       {/* Contact Info Cards */}
-      <div className="container mx-auto px-4">
+      <Container>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
           <div className=" p-8 rounded-2xl border border-border/40 text-center">
             <div className="">
@@ -360,7 +361,7 @@ const ContactUsPage = () => {
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </div>
   );
 };
